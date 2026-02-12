@@ -63,3 +63,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# FastAPI entrypoint
+# To run: uvicorn app.api:app --reload

@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    container_name: crud_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crud_db
+      POSTGRES_USER: crud_user
+      POSTGRES_PASSWORD: test1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: crud_app
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://crud_user:test1234@postgres:5432/crud_db
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    command: ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    # Optionally mount code for live reload in dev
+    # volumes:
+    #   - ./app:/app/app
+
+volumes:
+  pgdata:

@@ -170,6 +170,28 @@ UserRepository.update(db, 1, age=36, phone_number="555-987-6543")
 
 **Tip:** Always review migration scripts before applying, especially in production.
 
+## Running PostgreSQL with Docker
+
+You can run a PostgreSQL database using Docker for local development. The provided `docker-compose.yml` and `Dockerfile.postgres` set up a PostgreSQL container with the correct credentials and database for this app.
+
+### Start PostgreSQL with Docker Compose
+```bash
+docker-compose up -d
+```
+
+This will start a PostgreSQL server accessible at `localhost:5432` with:
+- Database: `crud_db`
+- User: `crud_user`
+- Password: `crud_password`
+
+The application will connect to this database using the `DATABASE_URL` in the `.env` file.
+
+### Connecting from the Application
+- **Locally:** The app connects to the Dockerized PostgreSQL via `localhost:5432`.
+- **From another container:** Use `postgres` as the hostname in the connection string (e.g., `postgresql://crud_user:crud_password@postgres:5432/crud_db`).
+
+Update your `.env` file as needed for your environment.
+
 ## Usage Example
 
 ```python

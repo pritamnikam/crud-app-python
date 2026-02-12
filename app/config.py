@@ -13,11 +13,15 @@ load_dotenv()
 class Config:
     """Base configuration class"""
     
+    print(os.getenv("DATABASE_URL"))
+    
     # Database Configuration
     DATABASE_URL = os.getenv(
         "DATABASE_URL",
-        "postgresql://postgres:password@localhost:5432/crud_db"
+        "postgresql://crud_user:crud_password@localhost:5432/crud_db"
     )
+    
+    print(DATABASE_URL)
     
     # SQLAlchemy Configuration
     SQLALCHEMY_ECHO = os.getenv("SQLALCHEMY_ECHO", "True").lower() == "true"
